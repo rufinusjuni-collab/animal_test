@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- 문서 기본 설정: 한글 깨짐 방지, 모바일 화면 크기 맞춤 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리 산과 들에 사는 동물들</title>
+
+  <style>
+    /* ---------- 색과 글꼴을 한곳에 모아 둔 변수 ---------- */
+    :root {
+      color-scheme: light;
+      --paper: #EEF2EA;   /* 배경: 옅은 이끼색 */
+      --ink:   #1F2A24;   /* 글자: 짙은 소나무색 */
+      --moss:  #4F7A4A;   /* 포인트: 이끼 초록 */
+      --sun:   #E2B33C;   /* 멸종위기 표시: 햇살 노랑 */
+      --stone: #6B756E;   /* 보조 글자: 돌 회색 */
+      --line:  #C9D3C4;   /* 구분선 */
+      --font: "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.65;
+      word-break: keep-all; /* 한글 단어가 중간에서 끊기지 않게 */
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- 맨 위 소개 영역 ---------- */
+    header {
+      padding: 88px 0 56px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(44px, 9vw, 96px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    header p {
+      max-width: 34em;
+      margin: 24px 0 0;
+      font-size: 19px;
+      color: var(--stone);
+    }
+    .tracks {
+      /* 제목 아래 발자국 줄: 이 페이지에서 유일한 장식 */
+      margin-top: 40px;
+      font-size: 26px;
+      letter-spacing: 0.6em;
+      color: var(--moss);
+      opacity: 0.7;
+    }
+
+    /* ---------- 동물 목록 ---------- */
+    .animal {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 28px;
+      padding: 36px 0;
+      border-top: 1px solid var(--line);
+    }
+    .animal .face {
+      font-size: 84px;
+      line-height: 1;
+    }
+    .animal h2 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .animal .latin {
+      margin: 2px 0 12px;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--stone);
+    }
+    .animal p {
+      margin: 0;
+      max-width: 36em;
+    }
+
+    /* 사는 곳, 크기 같은 짧은 정보 */
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 28px;
+      margin: 16px 0 0;
+      font-size: 15px;
+    }
+    .facts dt { color: var(--stone); }
+    .facts dd { margin: 0 0 0 6px; font-weight: 600; }
+    .facts div { display: flex; }
+
+    /* 멸종위기 표시 */
+    .badge {
+      display: inline-block;
+      margin-left: 10px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--sun);
+      font-size: 13px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    /* ---------- 맨 아래 ---------- */
+    footer {
+      padding: 40px 0 64px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--stone);
+    }
+
+    /* ---------- 휴대폰처럼 좁은 화면 ---------- */
+    @media (max-width: 560px) {
+      header { padding: 56px 0 40px; }
+      .animal { grid-template-columns: 1fr; gap: 12px; }
+      .animal .face { font-size: 64px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <h1>우리 산과 들에<br>누가 살까요</h1>
+      <p>한반도의 숲과 강, 갯벌에서 살아가는 동물 여섯을 소개합니다.
+         이름은 익숙해도 실제로 본 적은 드문 친구들이에요.</p>
+      <div class="tracks" aria-hidden="true">🐾🐾🐾</div>
+    </header>
+
+    <main>
+      <!-- 동물 하나 = article 하나. 새 동물을 넣고 싶으면 이 덩어리를 복사하세요. -->
+      <article class="animal">
+        <div class="face" aria-hidden="true">🦦</div>
+        <div>
+          <h2>수달 <span class="badge">멸종위기 1급</span></h2>
+          <p class="latin">Lutra lutra</p>
+          <p>맑은 하천에 사는 물속 사냥꾼이에요. 물고기를 잡아 바위 위에서 먹고,
+             하루에 자기 몸무게의 15%쯤을 먹어야 할 만큼 식성이 좋아요.</p>
+          <dl class="facts">
+            <div><dt>사는 곳</dt><dd>하천, 저수지</dd></div>
+            <div><dt>몸길이</dt><dd>60–80cm</dd></div>
+            <div><dt>먹이</dt><dd>물고기, 개구리</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="animal">
+        <div class="face" aria-hidden="true">🐆</div>
+        <div>
+          <h2>삵 <span class="badge">멸종위기 2급</span></h2>
+          <p class="latin">Prionailurus bengalensis</p>
+          <p>우리나라에 남은 유일한 야생 고양잇과 동물이에요. 집고양이와 비슷해 보이지만
+             이마에 흰 줄무늬가 있고 꼬리가 굵어요.</p>
+          <dl class="facts">
+            <div><dt>사는 곳</dt><dd>산림, 하천 주변</dd></div>
+            <div><dt>몸길이</dt><dd>45–55cm</dd></div>
+            <div><dt>먹이</dt><dd>쥐, 새</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="animal">
+        <div class="face" aria-hidden="true">🐻</div>
+        <div>
+          <h2>반달가슴곰 <span class="badge">멸종위기 1급</span></h2>
+          <p class="latin">Ursus thibetanus</p>
+          <p>가슴의 하얀 반달 무늬가 이름이 됐어요. 지리산에서 복원 사업이 이어지면서
+             지금은 덕유산과 수도산까지 활동 범위를 넓혔어요.</p>
+          <dl class="facts">
+            <div><dt>사는 곳</dt><dd>깊은 산</dd></div>
+            <div><dt>몸길이</dt><dd>120–180cm</dd></div>
+            <div><dt>먹이</dt><dd>도토리, 열매, 곤충</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="animal">
+        <div class="face" aria-hidden="true">🐿️</div>
+        <div>
+          <h2>하늘다람쥐 <span class="badge">멸종위기 2급</span></h2>
+          <p class="latin">Pteromys volans</p>
+          <p>앞다리와 뒷다리 사이의 막을 펼쳐 나무와 나무 사이를 미끄러지듯 날아요.
+             밤에만 움직여서 직접 보기가 아주 어려워요.</p>
+          <dl class="facts">
+            <div><dt>사는 곳</dt><dd>오래된 숲</dd></div>
+            <div><dt>몸길이</dt><dd>15–20cm</dd></div>
+            <div><dt>먹이</dt><dd>나뭇잎, 새순</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="animal">
+        <div class="face" aria-hidden="true">🐐</div>
+        <div>
+          <h2>산양 <span class="badge">멸종위기 1급</span></h2>
+          <p class="latin">Naemorhedus caudatus</p>
+          <p>험한 바위 절벽을 거뜬히 오르내리는 산악인이에요. 설악산과 비무장지대 근처의
+             가파른 산에서 주로 살아요.</p>
+          <dl class="facts">
+            <div><dt>사는 곳</dt><dd>바위가 많은 산</dd></div>
+            <div><dt>몸길이</dt><dd>100–130cm</dd></div>
+            <div><dt>먹이</dt><dd>풀, 나뭇잎</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="animal">
+        <div class="face" aria-hidden="true">🦢</div>
+        <div>
+          <h2>저어새 <span class="badge">멸종위기 1급</span></h2>
+          <p class="latin">Platalea minor</p>
+          <p>주걱처럼 생긴 부리를 물속에서 좌우로 저으며 먹이를 찾아요.
+             전 세계 개체의 대부분이 서해안 무인도에서 새끼를 키워요.</p>
+          <dl class="facts">
+            <div><dt>사는 곳</dt><dd>갯벌, 서해 섬</dd></div>
+            <div><dt>몸길이</dt><dd>약 75cm</dd></div>
+            <div><dt>먹이</dt><dd>작은 물고기, 새우</dd></div>
+          </dl>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      처음 만들어 본 연습용 홈페이지예요. 내용은 일반에 알려진 정보를 간단히 정리했어요.
+    </footer>
+
+  </div>
+</body>
+</html>
